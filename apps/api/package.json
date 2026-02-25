@@ -1,0 +1,29 @@
+{
+  "name": "@solbrief/api",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:push": "drizzle-kit push",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "@clerk/backend": "^1.0.0",
+    "@solbrief/shared": "workspace:*",
+    "drizzle-orm": "^0.45.1",
+    "hono": "^4.0.0",
+    "postgres": "^3.4.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.0.0",
+    "dotenv": "^17.2.3",
+    "drizzle-kit": "^0.31.8",
+    "typescript": "^5.3.0",
+    "wrangler": "^3.0.0"
+  }
+}

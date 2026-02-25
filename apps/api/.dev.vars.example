@@ -1,0 +1,12 @@
+# Clerk Authentication (get from Clerk Dashboard > API Keys)
+CLERK_SECRET_KEY=sk_test_...
+
+# Grok API Key (get from https://console.x.ai)
+GROK_API_KEY=xai-...
+
+# Database URL (Neon PostgreSQL)
+# Get from Neon Dashboard > Connection Details
+DATABASE_URL=postgresql://user:password@ep-xxx.us-east-2.aws.neon.tech/solbrief?sslmode=require
+
+# Secret for manual cron trigger (any random string)
+CRON_SECRET=your-secret-here

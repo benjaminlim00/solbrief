@@ -1,0 +1,32 @@
+name = "solbrief-api"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Cron job for generating base digests (daily at midnight UTC)
+# Uncomment after deploy: crons = ["0 0 * * *"]
+# [triggers]
+# crons = ["0 0 * * *"]
+
+# KV namespace for caching digests
+# Create with: wrangler kv:namespace create SOLBRIEF_KV
+# Then update the id below
+[[kv_namespaces]]
+binding = "SOLBRIEF_KV"
+id = "YOUR_KV_NAMESPACE_ID"
+# preview_id = "YOUR_KV_PREVIEW_ID"  # For local dev
+
+# Environment variables (secrets)
+# Set with: wrangler secret put CLERK_SECRET_KEY
+# Set with: wrangler secret put GROK_API_KEY
+[vars]
+# Non-secret env vars can go here
+
+# Production environment - uses Hyperdrive for connection pooling
+# Deploy with: wrangler deploy --env production
+[env.production]
+name = "solbrief-api"
+
+[[env.production.hyperdrive]]
+binding = "HYPERDRIVE"
+id = "YOUR_HYPERDRIVE_ID"
